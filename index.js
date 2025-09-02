@@ -30,3 +30,28 @@ app.get("/api/hello", function (req, res) {
 var listener = app.listen(process.env.PORT || 3000, function () {
   console.log('Your app is listening on port ' + listener.address().port);
 });
+
+
+app.get('/api/:date?', function(req, res) {
+  const {date: dateParam} = req.params;
+  console.log(dateParam);
+
+  let d;
+
+  if (!dateParam) {
+    d = new Date();
+  } else if (!isNaN(Number(dateParam))) {
+    d = new Date(parseInt(dateParam));
+  } else {
+    d = new Date(dateParam);
+  };
+
+  if (isNaN(d.getTime())) {
+    return res.json({"error": "Invalid Date"});
+  };
+
+  res.json({
+        "unix": d.getTime(),
+        "utc": d.toUTCString()
+      });
+});
